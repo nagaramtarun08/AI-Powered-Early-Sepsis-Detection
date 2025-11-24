@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container card">
+  <h2>Sepsis Risk Prediction</h2>
+  <p>Model expects {{ features.timesteps }} time steps × {{ features.features }} features per record.</p>
+
+  <form method="post" action="/predict" enctype="multipart/form-data" class="upload-form">
+    <input type="hidden" name="mode" value="csv" />
+
+    <div class="file-drop" id="drop-zone">
+      <input type="file" name="csvfile" accept=".csv" id="file-input" required />
+      <p>📂 Drag & drop your CSV file here, or click to browse</p>
+    </div>
+
+    <button type="submit" class="btn-primary">Analyze Risk</button>
+  </form>
+</div>
+
+<script>
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input');
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag');
+    fileInput.files = e.dataTransfer.files;
+  });
+</script>
+{% endblock %}

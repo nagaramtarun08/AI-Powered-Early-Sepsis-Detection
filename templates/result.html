@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <h2>Prediction Result</h2>
+  <div class="result-card">
+    <p><strong>Risk Probability:</strong> {{ (result.prob * 100) | round(2) }}%</p>
+    <p><strong>Prediction:</strong> {{ "Sepsis Likely" if result.label == 1 else "No Sepsis" }}</p>
+    <p><strong>NaN Values Detected:</strong> {{ result.nan_count }}</p>
+    <p><strong>Inf Values Detected:</strong> {{ result.inf_count }}</p>
+  </div>
+  <a href="{{ url_for('predict_ui') }}" class="btn">Try Another</a>
+</div>
+{% endblock %}

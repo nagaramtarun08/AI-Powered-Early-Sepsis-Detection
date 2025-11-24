@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="AI in Healthcare" class="hero-img" />
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <h1>Early Sepsis Detection Powered by AI</h1>
+    <p>Detect sepsis early, make faster decisions, and improve patient outcomes using deep learning intelligence.</p>
+    <a href="{{ url_for('predict_ui') }}" class="btn-primary">Start Prediction</a>
+  </div>
+</section>
+
+<section class="info">
+  <h2>Why Early Detection Matters</h2>
+  <p>
+    Sepsis is one of the leading causes of preventable deaths worldwide. Every hour of delay in diagnosis
+    increases mortality. Our AI-driven platform empowers clinicians to identify at-risk patients
+    by analyzing vital signs, lab data, and trends in real time.
+  </p>
+</section>
+
+<section class="how-it-works">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Upload Data</h3>
+      <p>Provide patient data in CSV format. The model uses 12 time steps and 41 features for accurate prediction.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>AI Model Analysis</h3>
+      <p>A GRU-based neural network trained on clinical ICU datasets evaluates patterns and progression of vitals.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Get Instant Risk Score</h3>
+      <p>The system outputs a sepsis probability score along with explainable insights for better decision-making.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Platform Highlights</h2>
+  <div class="grid">
+    <div class="feature-card">
+      <h3>🧠 AI-Driven Insights</h3>
+      <p>Uses deep learning (GRU networks) to detect subtle patterns humans might miss in patient data.</p>
+    </div>
+    <div class="feature-card">
+      <h3>⚙️ Flexible Data Input</h3>
+      <p>Supports structured CSV files with 12×41 feature time-series — automatically preprocessed for you.</p>
+    </div>
+    <div class="feature-card">
+      <h3>📈 Continuous Learning</h3>
+      <p>The model can be retrained and improved as more clinical data becomes available.</p>
+    </div>
+    <div class="feature-card">
+      <h3>🔒 Secure & Private</h3>
+      <p>No data is stored — all predictions happen locally and securely through our server-side AI engine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sample-flow">
+  <h2>Example Prediction Workflow</h2>
+  <ol>
+    <li><strong>Step 1:</strong> A clinician exports patient vitals (heart rate, temperature, O₂ saturation, etc.)</li>
+    <li><strong>Step 2:</strong> Uploads the data via the “Predict” page</li>
+    <li><strong>Step 3:</strong> The AI model processes 12 recent time windows</li>
+    <li><strong>Step 4:</strong> A real-time risk score (0–100%) is generated</li>
+    <li><strong>Step 5:</strong> The doctor is alerted if sepsis risk crosses a threshold</li>
+  </ol>
+</section>
+
+<section class="cta">
+  <h2>Ready to Explore?</h2>
+  <p>Upload your data and experience AI-assisted sepsis detection in action.</p>
+  <a href="{{ url_for('predict_ui') }}" class="btn-primary">Try It Now</a>
+</section>
+{% endblock %}
